@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Building from a checkout needs npm 12 and Node 22.22.2+ or 24.15+ (the range npm 12 runs on). The Docker
+  image installs npm 12 itself.
+
 ## [0.1.0] - 2026-10-26
 
 First public release.

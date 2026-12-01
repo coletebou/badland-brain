@@ -2,6 +2,8 @@
 # Debian, not Alpine: sqlite-vec ships prebuilt glibc extensions.
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
+# The repo pins npm 12, which no Node image bundles yet; an older npm stops with EBADDEVENGINES.
+RUN npm install -g npm@12.2.3
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 COPY tsconfig.json tsconfig.build.json ./
@@ -14,6 +16,7 @@ ENV NODE_ENV=production \
     BRAIN_DATA_DIR=/data \
     BRAIN_HOST=0.0.0.0 \
     BRAIN_PORT=8270
+RUN npm install -g npm@12.2.3 && npm cache clean --force
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY --from=build /app/dist ./dist

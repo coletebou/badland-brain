@@ -25,6 +25,13 @@ jobs:
         node: [22, 24]
     steps:
       - uses: actions/checkout@v4
+      # No Node release bundles npm 12 yet, and the bundled npm refuses to run in this repo (even
+      # "npm config get cache", which the cache setup calls): Node first with no cache, then the npm
+      # that package.json pins, then the cache.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install -g "$(node -p "require('./package.json').packageManager")"
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}

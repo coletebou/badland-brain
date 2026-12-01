@@ -6,7 +6,7 @@ and provenance on everything an agent reads back.</p>
 
 <p align="center">
 <a href="https://github.com/coletebou/badland-brain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/coletebou/badland-brain/actions/workflows/ci.yml/badge.svg"></a>
-<img alt="Node 22.13+" src="https://img.shields.io/badge/node-%3E%3D22.13-339933">
+<img alt="Node 22.22.2+ or 24.15+" src="https://img.shields.io/badge/node-22.22.2%2B%20%7C%2024.15%2B-339933">
 <img alt="MCP streamable HTTP" src="https://img.shields.io/badge/MCP-streamable%20HTTP-555">
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -57,7 +57,8 @@ and the Compose file sets `BRAIN_MONGODB_URI`, so leave those four out of it.
 
 ### From a checkout
 
-You need Node.js 22.13 or newer (for the built-in `node:sqlite`) and a MongoDB server.
+You need Node.js 22.22.2+ or 24.15+ (for the built-in `node:sqlite` and npm 12), npm 12 (`npm install -g npm@12`;
+Node does not bundle it yet, and an older npm stops with `EBADDEVENGINES`) and a MongoDB server.
 
 ```sh
 git clone https://github.com/coletebou/badland-brain && cd badland-brain

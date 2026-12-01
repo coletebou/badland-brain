@@ -19,6 +19,7 @@ Thanks for helping! badland-brain aims to stay small, predictable and safe to po
 
 ```sh
 git clone https://github.com/coletebou/badland-brain && cd badland-brain
+npm install -g npm@12  # once: the repo pins npm 12, which Node does not bundle yet
 npm ci
 npm run typecheck
 npm test               # unit and integration tests (in-memory MongoDB, downloaded on first run)
